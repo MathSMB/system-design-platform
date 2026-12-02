@@ -6,7 +6,7 @@ const [cookie] = process.argv.slice(2);
 const init = `try{localStorage.setItem("sdl:intro:pair","visto")}catch{}`;
 const r = await recorder("pair", { cookie, init });
 const { page, cap, wait, move, click, type, scrollTo, finish } = r;
-const B = "http://localhost:3005";
+const B = "http://localhost:37005";
 const F = "```";
 
 const CONFERIR = `Boa, o JAVA_HOME está certo! Agora o passo 4: **conferir que o terminal enxerga o Java**.

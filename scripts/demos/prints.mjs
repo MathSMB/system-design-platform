@@ -50,7 +50,7 @@ const below = { x: 0, y: 49, width: 1440, height: 851 };
 // ---------------- System Design ----------------
 if (!only || only === "system-design") {
   const p = await page("system-design");
-  const B = "http://localhost:3001";
+  const B = "http://localhost:37001";
   await p.goto(B + "/canvas", { waitUntil: "networkidle" });
   await p.click("text=3. Cache na frente do banco");
   await p.waitForTimeout(800);
@@ -107,7 +107,7 @@ if (!only || only === "system-design") {
 // ---------------- Entrevista ----------------
 if (!only || only === "entrevista") {
   const p = await page("entrevista");
-  const B = "http://localhost:3002";
+  const B = "http://localhost:37002";
   // as telas do processo não usam <main>: pega o bloco central da página
   const M = ":is(main, body .mx-auto.max-w-5xl, body .mx-auto.max-w-3xl)";
   let calls = 0;
@@ -179,7 +179,7 @@ if (!only || only === "estudos") {
       },
     }),
   );
-  await p.goto("http://localhost:3003/", { waitUntil: "networkidle" });
+  await p.goto("http://localhost:37003/", { waitUntil: "networkidle" });
   await p.waitForSelector("#vaga");
   await shot(p, "estudos", "vaga", "#vaga");
   await shot(p, "estudos", "lacunas", "#lacunas");
@@ -216,7 +216,7 @@ if (!only || only === "habito") {
       if (board && j.habit) j.habit.board = board;
       await r.fulfill({ json: j });
     });
-    await p.goto("http://localhost:3004/", { waitUntil: "networkidle" });
+    await p.goto("http://localhost:37004/", { waitUntil: "networkidle" });
     await p.waitForSelector(".mobo svg");
     // marca o estado como já visto, para a placa aparecer parada (sem a animação de mudança)
     await p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [`sdp-placa-${pid}`, board ?? real]);
@@ -245,7 +245,7 @@ if (!only || only === "pair") {
   });
   const chat = p.locator("#pair-chat");
   const msgs = p.locator("#pair-chat .pair-msgs");
-  await p.goto("http://localhost:3005/", { waitUntil: "networkidle" });
+  await p.goto("http://localhost:37005/", { waitUntil: "networkidle" });
   await p.waitForSelector("#pair-conversas");
   await p.evaluate(() => scrollTo(0, document.querySelector("#pair-conversas").getBoundingClientRect().top + scrollY - 16));
   await p.waitForTimeout(400);

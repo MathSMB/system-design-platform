@@ -3,7 +3,7 @@ import { SignJWT, jwtVerify } from "jose";
 /**
  * Login único: um JWT assinado num cookie que todos os apps leem.
  * No navegador, cookies de `localhost` valem para todas as portas, então
- * entrar no Painel (3000) já vale no System Design (3001), na Entrevista (3002) etc.
+ * entrar no Painel (37000) já vale no System Design (37001), na Entrevista (37002) etc.
  */
 export const SESSION_COOKIE = "sdl_session";
 const MAX_AGE = 60 * 60 * 24 * 365;

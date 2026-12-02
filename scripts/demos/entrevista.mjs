@@ -5,7 +5,7 @@ import { recorder } from "./lib.mjs";
 const init = `try{localStorage.setItem("sdl:intro:entrevista","visto")}catch{}`;
 const r = await recorder("entrevista", { init });
 const { page, cap, wait, move, click, type, scrollTo } = r;
-const B = "http://localhost:3002";
+const B = "http://localhost:37002";
 
 const base = {
   covered: ["Exceção de negócio unchecked", "Tradução para HTTP no @RestControllerAdvice"],

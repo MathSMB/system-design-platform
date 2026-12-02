@@ -1,6 +1,6 @@
 # 5. Pair Programming: mentor passo a passo
 
-App `apps/pair`, porta 3005, cor-assinatura amarela (`--warn`). Issue #32.
+App `apps/pair`, porta 37005, cor-assinatura amarela (`--warn`). Issue #32.
 
 ## O que é
 

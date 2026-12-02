@@ -1,7 +1,7 @@
 /**
  * Entrar com GitHub e com Google (OAuth 2.0, sem biblioteca). As chaves ficam no
  * .env da raiz; sem elas, o botão aparece desligado com a dica de como configurar.
- * O retorno é sempre no Painel: http://localhost:3000/api/entrar/<provedor>/callback
+ * O retorno é sempre no Painel: http://localhost:37000/api/entrar/<provedor>/callback
  */
 
 export type Provider = "github" | "google";

@@ -4,7 +4,7 @@ import { recorder } from "./lib.mjs";
 const init = `try{localStorage.setItem("sdl:intro:system-design","visto");localStorage.setItem("sdp-tour-canvas-v1","done")}catch{}`;
 const r = await recorder("system-design", { init });
 const { page, cap, wait, move, click, scrollTo } = r;
-const B = "http://localhost:3001";
+const B = "http://localhost:37001";
 
 await page.goto(B + "/", { waitUntil: "networkidle" });
 cap("System Design: aprenda arquitetura montando o sistema, colocando carga e vendo onde ele quebra.");

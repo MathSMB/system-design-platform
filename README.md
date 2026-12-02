@@ -21,12 +21,12 @@ A plataforma é um monorepo com um app por parte. Cada um roda na sua porta, mas
 
 | App | Porta | O que tem |
 |---|---|---|
-| Painel (`apps/painel`) | 3000 | Entrar, conta e perfis (meta do dia), atalhos para os apps e os últimos eventos |
-| System Design (`apps/system-design`) | 3001 | System Design e Concorrência e dados, nos modos Estudo e Entrevista técnica, canvas livre, laboratório, glossário, bibliografia e a capa animada |
-| Entrevista (`apps/entrevista`) | 3002 | Processo seletivo por área, stack e senioridade (do RH à contratação), treino Java e o histórico |
-| Estudos (`apps/estudos`) | 3003 | Central de estudos: pesquisa da vaga, trilhas, projetos e cronograma |
-| Hábito (`apps/habito`) | 3004 | A placa-mãe neon da meta diária |
-| Pair Programming (`apps/pair`) | 3005 | Um mentor de IA que programa com você passo a passo: ambiente, Git e código linha por linha |
+| Painel (`apps/painel`) | 37000 | Entrar, conta e perfis (meta do dia), atalhos para os apps e os últimos eventos |
+| System Design (`apps/system-design`) | 37001 | System Design e Concorrência e dados, nos modos Estudo e Entrevista técnica, canvas livre, laboratório, glossário, bibliografia e a capa animada |
+| Entrevista (`apps/entrevista`) | 37002 | Processo seletivo por área, stack e senioridade (do RH à contratação), treino Java e o histórico |
+| Estudos (`apps/estudos`) | 37003 | Central de estudos: pesquisa da vaga, trilhas, projetos e cronograma |
+| Hábito (`apps/habito`) | 37004 | A placa-mãe neon da meta diária |
+| Pair Programming (`apps/pair`) | 37005 | Um mentor de IA que programa com você passo a passo: ambiente, Git e código linha por linha |
 
 Os apps não precisam estar abertos juntos. O que acontece em um (uma resposta avaliada, uma etapa do processo, um desenho avaliado) vira um **evento** gravado no banco, e quem precisa lê depois: o Hábito, por exemplo, conta esses eventos para a meta do dia quando você abre a placa-mãe.
 
@@ -39,16 +39,18 @@ pnpm install
 pnpm dev                  # sobe o Postgres no Docker, cria as tabelas e abre os 6 apps
 ```
 
-Abra o Painel em http://localhost:3000. Para abrir um app só:
+Abra o Painel em http://localhost:37000. Para abrir um app só:
 
 ```bash
-pnpm dev:painel           # http://localhost:3000
-pnpm dev:system-design    # http://localhost:3001
-pnpm dev:entrevista       # http://localhost:3002
-pnpm dev:estudos          # http://localhost:3003
-pnpm dev:habito           # http://localhost:3004
-pnpm dev:pair             # http://localhost:3005
+pnpm dev:painel           # http://localhost:37000
+pnpm dev:system-design    # http://localhost:37001
+pnpm dev:entrevista       # http://localhost:37002
+pnpm dev:estudos          # http://localhost:37003
+pnpm dev:habito           # http://localhost:37004
+pnpm dev:pair             # http://localhost:37005
 ```
+
+Se o Painel demorar para abrir na primeira vez: o Next compila cada página só quando você entra nela, então o primeiro acesso pode levar 1 a 2 minutos. A mensagem `Turbopack ... waiting for the filesystem to settle` quer dizer que algo está mexendo nos arquivos de `node_modules` (OneDrive sincronizando, antivírus escaneando ou um `pnpm install` ainda rodando). Espere ou deixe a pasta do projeto fora do OneDrive e nas exclusões do antivírus. Para ver se outra coisa está usando a porta no Windows: `netstat -ano | findstr :37000`.
 
 Configuração (opcional): copie `.env.example` para `.env` **na raiz**. Ele vale para todos os apps (`DATABASE_URL`, `AUTH_SECRET`, `AI_PROVIDER`). Se você tinha um `apps/web/.env.local`, passe o que estava lá para esse `.env`.
 
@@ -105,7 +107,7 @@ AI_PROVIDER=api
 ANTHROPIC_API_KEY=...
 ```
 
-### Central de estudos (app Estudos, porta 3003)
+### Central de estudos (app Estudos, porta 37003)
 
 Junta tudo o que você estuda para conseguir a vaga do perfil:
 
@@ -119,7 +121,7 @@ Junta tudo o que você estuda para conseguir a vaga do perfil:
 
 As regras ficam em `packages/study`; os prompts da IA, em `packages/ai/src/study.ts`.
 
-### Pair Programming (app Pair, porta 3005)
+### Pair Programming (app Pair, porta 37005)
 
 Um mentor de IA que programa do seu lado como um sênior com um júnior. Você conta o que quer construir ("uma API REST em Java, nunca configurei o ambiente") e ele:
 
@@ -134,7 +136,7 @@ Tudo é IA: não há resposta pronta nem guardada para reaproveitar. O banco gua
 
 O jeito de ensinar fica numa **skill do repositório**, `.claude/skills/pair-programming/SKILL.md`. O app lê esse arquivo como instrução da IA, e você também pode usar `/pair-programming` no Claude Code no terminal, dentro da pasta do repo. O formato da resposta e o código da IA ficam em `packages/ai/src/pair.ts`.
 
-### Hábito (app Hábito, porta 3004)
+### Hábito (app Hábito, porta 37004)
 
 Entre no Painel, em `/conta` (um clique, sem senha; login com Google e GitHub está nas pendências) e crie um perfil: stack, senioridade e meta diária.
 
@@ -158,12 +160,12 @@ A tela anima o que mudou desde a sua última visita. As regras ficam em `package
 ## Estrutura
 
 ```
-apps/painel            Entrar, conta e perfis, atalhos e eventos (porta 3000)
-apps/system-design     Canvas (React Flow), simulação, concorrência, Estudo e Entrevista técnica (3001)
-apps/entrevista        Processo seletivo, treino Java e histórico (3002)
-apps/estudos           Central de estudos (3003)
-apps/habito            Placa-mãe do hábito (3004)
-apps/pair              Pair Programming: mentor passo a passo (3005)
+apps/painel            Entrar, conta e perfis, atalhos e eventos (porta 37000)
+apps/system-design     Canvas (React Flow), simulação, concorrência, Estudo e Entrevista técnica (37001)
+apps/entrevista        Processo seletivo, treino Java e histórico (37002)
+apps/estudos           Central de estudos (37003)
+apps/habito            Placa-mãe do hábito (37004)
+apps/pair              Pair Programming: mentor passo a passo (37005)
 packages/db            Schema do Postgres (Drizzle), migrações e scripts do banco
 packages/auth          Login único: sessão em JWT, rotas de conta e perfis
 packages/events        API de eventos: gravar na outbox e ler com cursor

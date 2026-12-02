@@ -16,12 +16,12 @@ describe("entrar com GitHub e Google", () => {
   it("monta o endereço de autorização com o retorno no Painel", () => {
     process.env.GITHUB_CLIENT_ID = "gh";
     process.env.GOOGLE_CLIENT_ID = "go";
-    const gh = new URL(authorizeUrl("github", "http://localhost:3000", "st"));
+    const gh = new URL(authorizeUrl("github", "http://localhost:37000", "st"));
     expect(gh.origin).toBe("https://github.com");
-    expect(gh.searchParams.get("redirect_uri")).toBe("http://localhost:3000/api/entrar/github/callback");
+    expect(gh.searchParams.get("redirect_uri")).toBe("http://localhost:37000/api/entrar/github/callback");
     expect(gh.searchParams.get("state")).toBe("st");
-    const go = new URL(authorizeUrl("google", "http://localhost:3000", "st"));
+    const go = new URL(authorizeUrl("google", "http://localhost:37000", "st"));
     expect(go.searchParams.get("scope")).toBe("openid email profile");
-    expect(go.searchParams.get("redirect_uri")).toBe(callbackUrl("http://localhost:3000", "google"));
+    expect(go.searchParams.get("redirect_uri")).toBe(callbackUrl("http://localhost:37000", "google"));
   });
 });
