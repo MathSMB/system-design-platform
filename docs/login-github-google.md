@@ -9,8 +9,8 @@ As chaves ficam no arquivo `.env`, na raiz do projeto (o mesmo do `DATABASE_URL`
 1. Abra https://github.com/settings/developers e clique em **New OAuth App**.
 2. Preencha assim:
    - **Application name:** System Design Lab (local)
-   - **Homepage URL:** `http://localhost:3000`
-   - **Authorization callback URL:** `http://localhost:3000/api/entrar/github/callback`
+   - **Homepage URL:** `http://localhost:37000`
+   - **Authorization callback URL:** `http://localhost:37000/api/entrar/github/callback`
 3. Clique em **Register application**.
 4. Copie o **Client ID**.
 5. Clique em **Generate a new client secret** e copie o segredo. Ele só aparece uma vez.
@@ -30,7 +30,7 @@ As chaves ficam no arquivo `.env`, na raiz do projeto (o mesmo do `DATABASE_URL`
    - Em **Público** ("Audience"), deixe em **Teste** e adicione o seu Gmail em **Usuários de teste**. Assim só você consegue entrar, e não precisa de verificação do Google.
 3. Vá em **Credenciais → Criar credenciais → ID do cliente OAuth** (ou **Clientes → Criar cliente**).
    - Tipo de aplicativo: **Aplicativo da Web**.
-   - Em **URIs de redirecionamento autorizados**, adicione: `http://localhost:3000/api/entrar/google/callback`
+   - Em **URIs de redirecionamento autorizados**, adicione: `http://localhost:37000/api/entrar/google/callback`
 4. Clique em **Criar** e copie o **ID do cliente** e a **Chave secreta do cliente**.
 5. No `.env`:
 
@@ -41,7 +41,7 @@ As chaves ficam no arquivo `.env`, na raiz do projeto (o mesmo do `DATABASE_URL`
 
 ## Como funciona
 
-- O endereço de volta é sempre o do Painel (porta 3000). Os outros apps usam o mesmo login, porque o cookie de `localhost` vale para todas as portas.
+- O endereço de volta é sempre o do Painel (porta 37000). Os outros apps usam o mesmo login, porque o cookie de `localhost` vale para todas as portas.
 - **Primeira vez:** cria a conta com o nome, o e-mail e a foto do GitHub ou do Google. O resto do cadastro você completa em **Conta**.
 - **Já tem conta:** se o e-mail for o mesmo, o login entra nela. Se você já estiver logado, o botão **Conectar**, na página Conta, liga o GitHub ou o Google à conta aberta.
 - Contas com GitHub ou Google conectado não aparecem na lista de "entrar com um clique". Elas só entram pelo provedor.

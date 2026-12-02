@@ -11,7 +11,7 @@ const init = `try{
 const r = await recorder("habito", { cookie, init });
 const { page, cap, wait, move, click, scrollTo } = r;
 
-await page.goto("http://localhost:3004/", { waitUntil: "domcontentloaded" });
+await page.goto("http://localhost:37004/", { waitUntil: "domcontentloaded" });
 await page.waitForSelector(".mobo svg");
 await page.waitForFunction(() => document.documentElement.scrollHeight > 2000);
 await scrollTo(".mobo", 60);

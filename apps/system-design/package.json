@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev -p 3001",
+    "dev": "next dev -p 37001",
     "build": "next build",
-    "start": "next start -p 3001",
+    "start": "next start -p 37001",
     "typecheck": "tsc --noEmit",
     "test": "echo 'sem testes no app (testes ficam nos pacotes)'"
   },

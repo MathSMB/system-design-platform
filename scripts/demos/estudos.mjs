@@ -20,7 +20,7 @@ await page.route("**/api/estudos/conversa", async (route) => {
   });
 });
 
-await page.goto("http://localhost:3003/", { waitUntil: "networkidle" });
+await page.goto("http://localhost:37003/", { waitUntil: "networkidle" });
 cap("Central de estudos: do anúncio da vaga à meta de hoje. Aqui, o quanto você já está pronto para Java pleno.");
 await move(400, 330);
 await wait(3500);
